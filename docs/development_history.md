@@ -452,6 +452,12 @@ When packaging using PyInstaller (`--onedir` mode):
 * **Cause:** the shortcut targeted `_internal\run_tray.bat`. Windows offers Pin to taskbar only for a shortcut whose target is an executable.
 * **Fix:** `install.ps1` writes the Desktop shortcut with `cmd.exe` as its target and `/c "…\_internal\run_tray.bat"` as its arguments. Icon, working directory and the run-as-administrator byte are unchanged. The Startup shortcut is left as it was, since nobody pins it. Tried first by hand on Darklord (the same edit in the shortcut's Properties), then installed from a rebuilt archive on Nightlord and pinned.
 
+### 68. No Paste Into Claude Code In The VS Code Terminal (Nightlord, not a PTT fault)
+* **Symptom:** on Nightlord, PTT pasted into the VS Code terminal until `claude` was started in it; after that no dictated text appeared. The log showed the transcription and a paste sent to `Chrome_WidgetWin_1` (VS Code). Shift+Insert pressed by hand failed the same way; Ctrl+V by hand worked. Claude Code in Windows Terminal on the same machine worked, and every VS Code surface on Darklord worked.
+* **Ruled out:** the shell (Git Bash and PowerShell failed alike on Nightlord, and both worked on Darklord); Claude Code and its VS Code extension (2.1.339 on both machines); `melon-hub.claude-code-image-paste-wsl`, installed only on Darklord (disabling it changed nothing); the VS Code version as such (Darklord worked on 1.145 and 1.149).
+* **Cause:** not established. Updating Nightlord's VS Code from 1.148 to 1.149 cleared it; that update ran a full reinstall, where Darklord's was a quick in-place update. A stuck state in the running VS Code (terminal or its link to Claude Code) that the reinstall reset is judged more likely than a 1.148 bug.
+* **Fix:** none in PTT. If it recurs, run **Developer: Reload Window** before anything else: if that clears it, the cause is a stuck state. Fallback if it cannot be cleared: send Ctrl+V instead of Shift+Insert when the target is VS Code.
+
 
 ## 🛠️ Maintenance & Execution Protocols
 
